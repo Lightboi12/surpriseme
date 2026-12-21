@@ -1,1 +1,159 @@
 *{box-sizing:border-box}:root{--ink:#fffaf0;--panel:rgba(73,17,31,.9);--line:rgba(255,220,160,.24)}body{margin:0;min-height:100vh;color:var(--ink);font-family:"DM Sans",sans-serif;background:radial-gradient(ellipse at 50% -10%,#f1a84b 0,#b72b3e 28%,#65152b 64%,#24152b 100%);overflow-x:hidden}.topbar{height:70px;max-width:1160px;margin:auto;padding:0 25px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff24}.brand{font-size:22px;font-weight:800;color:#fff;text-decoration:none}.brand span{font-size:10px;vertical-align:top;color:#ffda70}.top-note{font-size:10px;letter-spacing:2px;color:#ffe4b0;font-weight:700}main{max-width:1120px;margin:auto;padding:38px 22px 20px}.hero{text-align:center;margin-bottom:28px}.eyebrow{font-size:11px;letter-spacing:1.5px;color:#ffe6a5;font-weight:800}.hero h1{font:800 clamp(40px,7vw,67px)/1.1 "Playfair Display",serif;margin:12px 0 9px;text-shadow:0 4px 20px #4a061d}.hero h1 em{color:#ffe28b}.hero-copy{color:#ffe5d5;font-size:14px;margin:0 auto 19px}.occasion-switch{display:inline-flex;gap:6px;padding:5px;border-radius:16px;background:#480e25a8;border:1px solid #ffdc8b66}.occasion{border:0;background:transparent;color:#ffe9d7;padding:11px 19px;border-radius:11px;font:700 13px "DM Sans";cursor:pointer}.occasion.active{background:linear-gradient(120deg,#f4c45e,#fff0b0);color:#64152a}.season-decoration{display:flex;justify-content:center;align-items:center;gap:30px;height:120px;margin-top:3px}.season-greeting{font:700 11px "Playfair Display";letter-spacing:3px;color:#ffe9a9}.decor-tree{width:88px;height:112px;position:relative;filter:drop-shadow(0 0 9px #ffe17a88);animation:treeSway 3s ease-in-out infinite}.tree-right{animation-delay:-1.5s}.tree-star{position:absolute;top:-3px;left:36px;color:#ffe98b;font-size:23px;text-shadow:0 0 7px #fff,0 0 18px #ffcf38;animation:starGlow .8s infinite alternate;z-index:3}.tree-top,.tree-mid,.tree-low{position:absolute;left:50%;transform:translateX(-50%);width:0;height:0;border-left:26px solid transparent;border-right:26px solid transparent;border-bottom:39px solid #1d9a58;filter:drop-shadow(0 0 5px #42e68a88)}.tree-top{top:15px;border-left-width:24px;border-right-width:24px;border-bottom-width:35px}.tree-mid{top:34px;border-left-width:35px;border-right-width:35px;border-bottom-width:43px;border-bottom-color:#13844b}.tree-low{top:57px;border-left-width:45px;border-right-width:45px;border-bottom-width:48px;border-bottom-color:#0d6a3d}.tree-trunk{position:absolute;top:97px;left:38px;width:13px;height:15px;background:#89502c;border-radius:2px}.tree-lights{position:absolute;inset:23px 10px 12px;background:radial-gradient(circle at 50% 7%,#ff4c54 0 3px,transparent 4px),radial-gradient(circle at 30% 29%,#ffe45b 0 3px,transparent 4px),radial-gradient(circle at 70% 40%,#62d9ff 0 3px,transparent 4px),radial-gradient(circle at 42% 60%,#ff72d2 0 3px,transparent 4px),radial-gradient(circle at 63% 78%,#ffe45b 0 3px,transparent 4px),radial-gradient(circle at 20% 77%,#ff4c54 0 3px,transparent 4px);filter:drop-shadow(0 0 4px #fff);animation:bulbTwinkle .65s infinite alternate}.workspace{display:grid;grid-template-columns:1fr 1fr;gap:23px;align-items:start}.panel{background:var(--panel);border:1px solid var(--line);border-radius:19px;padding:24px;box-shadow:0 18px 50px #21081766;backdrop-filter:blur(10px)}.panel-heading,.preview-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:19px}.panel-heading>div,.preview-heading>div{display:flex;align-items:center;gap:10px}.step{font-size:10px;color:#6d1b2e;background:#ffe5a2;border-radius:7px;padding:6px 7px;font-weight:800}.panel h2,.preview-heading h2{font-size:16px;margin:0}.tiny-label,.live-pill{font-size:9px;letter-spacing:1.2px;color:#ffdb9a;font-weight:800}.live-pill{color:#c8ffcf}.live-pill i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#7dff9d;margin-right:6px}label{display:block;font-size:11px;color:#ffe8d4;font-weight:700;margin:14px 0 7px}input,select,textarea{width:100%;border:1px solid #ffdfb14a;background:#3d1025;color:#fff8ed;border-radius:9px;padding:12px 13px;font:13px "DM Sans";outline:none}input::placeholder,textarea::placeholder{color:#d3a9a8}input:focus,select:focus,textarea:focus{border-color:#ffdb78;box-shadow:0 0 0 3px #ffdb7822}select option{background:#3d1025}textarea{resize:vertical;line-height:1.65;min-height:145px}.two-col{display:grid;grid-template-columns:1fr 1fr;gap:12px}.generate-row{display:flex;gap:9px;margin-top:17px}.button{border:0;border-radius:9px;padding:12px 15px;font:800 12px "DM Sans";cursor:pointer;transition:transform .18s,filter .18s}.button:hover{filter:brightness(1.1);transform:translateY(-2px)}.button-primary{background:linear-gradient(110deg,#ffcf59,#fff0a9);color:#67162a;box-shadow:0 6px 20px #f3b84a40}.button-quiet{background:#69182f;color:#ffe8d5;border:1px solid #ffdfb14a}.generate-row .button-primary{flex:1}.label-row{display:flex;justify-content:space-between;align-items:center}.label-row label{margin-bottom:7px}.label-row label span{font-size:8px;color:#ffdc83;margin-left:5px}.label-row>span{font-size:10px;color:#e2b8a9}.editor-tools{display:flex;align-items:center;justify-content:space-between;margin-top:12px}.color-tools{display:flex;align-items:center;gap:8px}.color-tools>span{font-size:10px;color:#ffe1c9;margin-right:3px}.swatch{width:19px;height:19px;border-radius:50%;border:2px solid transparent;background:#12633f;cursor:pointer}.swatch.selected{outline:2px solid #ffe7a1;outline-offset:2px}.swatch.gold{background:#d9a83f}.swatch.berry{background:#8d2144}.swatch.snow{background:#edf1f5}.publish-button{width:100%;margin-top:19px;padding:15px}.publish-button span{float:right;font-size:17px}.privacy-note{font-size:9px;color:#e1b8ac;text-align:center;margin:10px 0 0}.preview-heading{padding:4px 2px 0;margin-bottom:16px}.card-stage{background:radial-gradient(ellipse at center,#f3b75a 0,#8e1d36 58%,#45142d 100%);border:1px solid #ffe1a44d;border-radius:19px;padding:25px 20px;min-height:485px;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}.greeting-card{position:relative;width:min(100%,355px);min-height:390px;border-radius:9px;padding:32px 28px 21px;text-align:center;display:flex;align-items:center;flex-direction:column;justify-content:center;box-shadow:0 18px 45px #26071999;overflow:hidden;background:radial-gradient(circle at top,#25764e,#0d392d 75%);border:5px double #e9c36e;animation:cardfloat 4s ease-in-out infinite}.greeting-card:before,.greeting-card:after{content:"✦ ❄ ✦ ❄ ✦";position:absolute;color:#f7d879;letter-spacing:9px;font-size:12px;left:0;right:0}.greeting-card:before{top:10px}.greeting-card:after{bottom:9px}.greeting-card.gold{background:linear-gradient(145deg,#a66b19,#5c2d16)}.greeting-card.berry{background:linear-gradient(145deg,#a32342,#4a102e)}.greeting-card.snow{background:linear-gradient(145deg,#fff7df,#dce8ed);color:#472338}.card-garland{color:#f8d76f;letter-spacing:7px;font-size:12px;margin-bottom:15px;animation:starGlow 1s infinite alternate}.card-topline{font-size:8px;letter-spacing:2px;color:#ffe39a;font-weight:800}.snow .card-topline{color:#89542b}.card-art{font-size:56px;margin:12px 0 4px;filter:drop-shadow(0 0 12px #ffe17a);animation:treeSway 3s ease-in-out infinite}.card-title{font:800 34px/1.15 "Playfair Display",serif;margin:5px 0 8px;color:#ffe28c;text-shadow:0 3px 9px #210a1d}.snow .card-title{color:#a12a40;text-shadow:none}.card-to{font-size:11px;opacity:.85;margin-bottom:15px}.card-message{font:600 14px/1.65 "Playfair Display",serif;max-width:270px;white-space:pre-wrap;overflow-wrap:anywhere}.card-divider{color:#ffdc78;margin:16px 0 9px}.card-from{font-size:10px;opacity:.9}.card-footer{font-size:7px;letter-spacing:1.5px;opacity:.7;margin-top:20px}.preview-caption{font-size:10px;color:#ffe1bd;margin-top:14px}.share-panel{margin-top:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px}.share-panel b{font-size:12px}.share-panel p{font-size:10px;color:#f0c8b7;margin:5px 0 0}.share-panel .button{white-space:nowrap}.whatsapp-link{font-size:10px;color:#baffc8;text-decoration:none;white-space:nowrap}.ad-slot{border:1px dashed #ffdfb15c;border-radius:12px;margin-top:15px;min-height:75px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:7px;color:#e7bdb0;font-size:10px;text-align:center;padding:12px}.ad-slot span{font-size:8px;letter-spacing:1.5px;color:#ffd98d}.bottom-note{text-align:center;color:#ffe0b7;font-size:12px;margin:38px 0 18px}footer{text-align:center;border-top:1px solid #ffffff24;padding:20px;color:#e6bdb2;font-size:10px}#celebrationCanvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:20}.snowfall{position:fixed;inset:0;pointer-events:none;z-index:4;opacity:.7;background-image:radial-gradient(3px 3px at 20px 30px,#fff 98%,transparent),radial-gradient(2px 2px at 90px 120px,#fff 98%,transparent),radial-gradient(2px 2px at 160px 70px,#fff 98%,transparent),radial-gradient(3px 3px at 220px 190px,#fff 98%,transparent);background-size:260px 240px;animation:snow 12s linear infinite}[hidden]{display:none!important}.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);background:#fff0b4;color:#60162b;padding:11px 17px;border-radius:9px;font-size:12px;font-weight:800;opacity:0;pointer-events:none;transition:.2s;z-index:30}.toast.show{opacity:1;transform:translate(-50%,0)}body.newyear{background:radial-gradient(ellipse at 50% -10%,#3678aa 0,#253b76 35%,#151a46 72%,#090f28 100%)}body.newyear .panel{background:rgba(18,29,75,.92)}body.newyear .card-stage{background:radial-gradient(ellipse at center,#325c9c,#172451 70%,#101633)}body.newyear .greeting-card{background:radial-gradient(circle at top,#244c8d,#111d46 75%);border-color:#b9d5ff}body.newyear .season-greeting{color:#d4e6ff}body.newyear .decor-tree{filter:drop-shadow(0 0 12px #9acbff)}body.newyear .occasion.active{background:linear-gradient(110deg,#b5d9ff,#fff1b7);color:#172d59}body.newyear .button-primary{background:linear-gradient(110deg,#8fc6ff,#ffe28c);color:#152b58}body.newyear .snowfall{display:none}body.newyear .tree-top,body.newyear .tree-mid,body.newyear .tree-low{border-bottom-color:#244d9b}body.newyear .tree-lights{filter:drop-shadow(0 0 6px #a8d7ff)}@keyframes snow{to{background-position:0 480px}}@keyframes treeSway{0%,100%{transform:rotate(-2deg) translateY(0)}50%{transform:rotate(2deg) translateY(-4px)}}@keyframes starGlow{from{opacity:.55;text-shadow:0 0 4px #fff}to{opacity:1;text-shadow:0 0 9px #fff,0 0 22px #ffd23c}}@keyframes bulbTwinkle{from{opacity:.55}to{opacity:1;filter:drop-shadow(0 0 7px #fff)}}@keyframes cardfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}@media(max-width:800px){main{padding:32px 15px 18px}.workspace{grid-template-columns:1fr;gap:22px}.editor-panel{padding:20px}.preview-column{order:2}.card-stage{min-height:450px}.topbar{padding:0 16px}}@media(max-width:420px){.two-col{grid-template-columns:1fr}.generate-row{flex-direction:column}.season-decoration{gap:15px}.season-greeting{font-size:9px;letter-spacing:2px}.card-stage{padding:17px 10px}.greeting-card{min-height:370px;padding:28px 20px}.card-title{font-size:30px}}
+/* RELATIONSHIP CARD DESIGNS */
+
+.greeting-card.relationship-boyfriend,
+.greeting-card.relationship-girlfriend {
+  background: radial-gradient(circle at top, #b92d58, #5a1539 76%);
+  border: 5px double #ffd0df;
+}
+
+.greeting-card.relationship-boyfriend:before,
+.greeting-card.relationship-girlfriend:before,
+.greeting-card.relationship-boyfriend:after,
+.greeting-card.relationship-girlfriend:after {
+  content: "♥ ✦ ♥ ✦ ♥";
+  color: #ffd1e1;
+}
+
+.greeting-card.relationship-family {
+  background: linear-gradient(145deg, #b47a2c, #69421e 60%, #3d3425);
+  border: 5px double #ffe0a0;
+}
+
+.greeting-card.relationship-family:before,
+.greeting-card.relationship-family:after {
+  content: "✦ ❀ ✦ ❀ ✦";
+  color: #ffe3a2;
+}
+
+.greeting-card.relationship-friend {
+  background: linear-gradient(145deg, #176d80, #263c78 58%, #542d79);
+  border: 5px double #aeeeff;
+}
+
+.greeting-card.relationship-friend:before,
+.greeting-card.relationship-friend:after {
+  content: "✦ ★ ✦ ★ ✦";
+  color: #b9f2ff;
+}
+
+.greeting-card.relationship-colleague,
+.greeting-card.relationship-customer {
+  background: linear-gradient(145deg, #34465f, #17283e 75%);
+  border: 5px double #d7e4ef;
+}
+
+.greeting-card.relationship-colleague:before,
+.greeting-card.relationship-colleague:after,
+.greeting-card.relationship-customer:before,
+.greeting-card.relationship-customer:after {
+  content: "◆ ✦ ◆ ✦ ◆";
+  color: #e4d3a0;
+}
+
+/* NEW YEAR RELATIONSHIP DESIGNS */
+
+body.newyear .greeting-card.relationship-boyfriend,
+body.newyear .greeting-card.relationship-girlfriend {
+  background: linear-gradient(145deg, #873b78, #241c54);
+}
+
+body.newyear .greeting-card.relationship-family {
+  background: linear-gradient(145deg, #52628d, #202d58);
+}
+
+body.newyear .greeting-card.relationship-friend {
+  background: linear-gradient(145deg, #176d91, #20285d);
+}
+
+/* ADVERTISEMENT POPUP */
+
+.promo-popup {
+  position: fixed;
+  right: 18px;
+  bottom: 22px;
+  z-index: 50;
+  width: min(370px, calc(100vw - 28px));
+  padding: 17px;
+  background: white;
+  color: #26313d;
+  border-radius: 16px;
+  box-shadow: 0 14px 45px #07132655;
+  animation: promoIn .35s ease-out;
+}
+
+.promo-label {
+  display: inline-block;
+  color: #16834b;
+  background: #e5f7ec;
+  padding: 5px 8px;
+  border-radius: 5px;
+  font-size: 9px;
+  font-weight: 800;
+}
+
+.promo-close {
+  position: absolute;
+  right: 10px;
+  top: 8px;
+  border: 0;
+  background: #f0f2f5;
+  color: #46515d;
+  border-radius: 50%;
+  width: 27px;
+  height: 27px;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.promo-content {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding-top: 12px;
+}
+
+.promo-icon {
+  width: 54px;
+  height: 54px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: #fff0c8;
+  font-size: 27px;
+  flex-shrink: 0;
+}
+
+.promo-content strong {
+  font-size: 14px;
+}
+
+.promo-content p {
+  font-size: 11px;
+  color: #5c6672;
+  margin: 5px 0;
+}
+
+.promo-content small {
+  font-size: 9px;
+  color: #8b929b;
+}
+
+@keyframes promoIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media(max-width:480px) {
+  .promo-popup {
+    right: 10px;
+    bottom: 12px;
+    width: calc(100vw - 20px);
+  }
+}
