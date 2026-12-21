@@ -472,6 +472,63 @@ render();
 
     requestAnimationFrame(draw);
   }
+// OCCASIONAL ADVERTISEMENT POPUPS
 
+(() => {
+  const popup = $("promoPopup");
+  const close = $("closePromo");
+
+  if (!popup || !close) return;
+
+  const promos = [
+    {
+      title: "Make every moment memorable",
+      text: "Create and share a thoughtful greeting with someone special."
+    },
+    {
+      title: "Spread a little seasonal joy",
+      text: "Surprise someone you care about with a personalised greeting."
+    },
+    {
+      title: "Your next celebration starts here",
+      text: "Explore greeting styles and make a moment worth remembering."
+    }
+  ];
+
+  let index = 0;
+  let shown = 0;
+  let timer;
+
+  if (sessionStorage.getItem("surpriseme_promo_closed")) return;
+
+  function showAd() {
+    if (shown >= 2) return;
+
+    const promo = promos[index % promos.length];
+
+    $("promoTitle").textContent = promo.title;
+    $("promoText").textContent = promo.text;
+
+    popup.hidden = false;
+
+    shown++;
+    index++;
+
+    if (shown < 2) {
+      timer = setTimeout(() => {
+        popup.hidden = true;
+        timer = setTimeout(showAd, 90000);
+      }, 18000);
+    }
+  }
+
+  close.addEventListener("click", () => {
+    popup.hidden = true;
+    sessionStorage.setItem("surpriseme_promo_closed", "1");
+    clearTimeout(timer);
+  });
+
+  timer = setTimeout(showAd, 45000);
+})();
   requestAnimationFrame(draw);
 })();
