@@ -26,13 +26,22 @@ async function loadShared(){
  const pathMatch=location.pathname.match(/^\/g\/([A-Za-z0-9_-]+)\/?$/);
  const id=pathMatch?pathMatch[1]:new URLSearchParams(location.search).get("g");if(!id)return;
  try{
-  let d;
-  if(pathMatch){const response=await fetch("/api/greetings/"+encodeURIComponent(id));if(!response.ok)throw new Error("Greeting not found");d=await response.json();}
-  else {d=JSON.parse(decodeURIComponent(escape(atob(id.replace(/-/g,"+").replace(/_/g,"/")))));}
-  if(!["christmas","newyear"].includes(d.o)||typeof d.m!=="string")return;
+  // Short links are stored in Cloudflare KV. Always retrieve them from the API;
+  // never try to decode the ID as an old, embedded/base64 greeting.
+  const response=await fetch("/api/greetings/"+encodeURIComponent(id),{cache:"no-store"});
+  if(!response.ok)throw new Error("Greeting not found");
+  const d=await response.json();
+  if(!["christmas","newyear"].includes(d.o)||typeof d.m!=="string")throw new Error("Invalid greeting");
   state.occasion=d.o;state.theme=["holly","gold","berry","snow"].includes(d.t)?d.t:"holly";
   $("fromName").value=d.f||"";$("toName").value=d.n||"";$("message").value=d.m;if(d.r&&$("relationship"))$("relationship").value=d.r;
-  document.querySelectorAll(".occasion").forEach(b=>b.classList.toggle("active",b.dataset.occasion===state.occasion));document.querySelectorAll(".swatch").forEach(b=>b.classList.toggle("selected",b.dataset.theme===state.theme));render();toast("A greeting was shared with you!");
+  document.querySelectorAll(".occasion").forEach(b=>b.classList.toggle("active",b.dataset.occasion===state.occasion));document.querySelectorAll(".swatch").forEach(b=>b.classList.toggle("selected",b.dataset.theme===state.theme));
+  render();
+  // A recipient should see the received card, not the greeting-creation form.
+  document.body.classList.add("received-greeting");
+  const editor=document.querySelector(".editor-panel");if(editor)editor.hidden=true;
+  const hero=document.querySelector(".hero");if(hero){const heading=hero.querySelector("h1");const copy=hero.querySelector(".hero-copy");if(heading)heading.textContent="Someone sent you a surprise!";if(copy)copy.textContent="A personal greeting, made just for you.";}
+  const previewHeading=document.querySelector(".preview-heading h2");if(previewHeading)previewHeading.textContent="Your surprise";
+  toast("A greeting was shared with you!");
  }catch(e){toast("This greeting link may have expired or is unavailable.");console.warn(e)}
 }
 document.querySelectorAll(".occasion").forEach(b=>b.addEventListener("click",()=>setOccasion(b.dataset.occasion)));document.querySelectorAll(".swatch").forEach(b=>b.addEventListener("click",()=>{state.theme=b.dataset.theme;document.querySelectorAll(".swatch").forEach(x=>x.classList.toggle("selected",x===b));render()}));["fromName","toName","message","relationship"].forEach(id=>$(id).addEventListener("input",render));$("relationship").addEventListener("change",render);$("generateBtn").addEventListener("click",generateWish);$("templateBtn").addEventListener("click",useTemplate);$("createLinkBtn").addEventListener("click",createLink);$("copyLinkBtn").addEventListener("click",copyLink);$("emojiBtn").addEventListener("click",()=>{$("message").value+=($("message").value?" ":"")+"✨";render()});$("year").textContent=new Date().getFullYear();loadShared();render();
