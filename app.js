@@ -7,9 +7,34 @@ function setOccasion(v){state.occasion=v;document.querySelectorAll(".occasion").
 function personalise(s){let to=$("toName").value.trim(),from=$("fromName").value.trim();return(to?"Dear "+to+",\n\n":"")+s+(from?"\n\nWith love,\n"+from:"")}
 function useTemplate(){$("message").value=personalise(templates[state.occasion][$("tone").value]||templates[state.occasion].warm);render();toast("Template added — make it your own!")}
 async function generateWish(){let b=$("generateBtn");b.disabled=true;b.textContent="Creating your wish…";try{let r=await fetch("/api/generate",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({occasion:state.occasion,tone:$("tone").value,relationship:$("relationship").value,to:$("toName").value.trim(),from:$("fromName").value.trim()})});if(!r.ok)throw Error();let d=await r.json();if(!d.message)throw Error();$("message").value=d.message}catch(e){useTemplate();toast("Using a ready-made wish. AI service is not connected yet.")}render();b.disabled=false;b.textContent="✨ Generate a wish"}
-function createLink(){if(!$("message").value.trim())useTemplate();let d={o:state.occasion,t:state.theme,f:$("fromName").value.trim(),n:$("toName").value.trim(),m:$("message").value};state.link=location.origin+location.pathname+"?g="+btoa(unescape(encodeURIComponent(JSON.stringify(d)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");$("sharePanel").hidden=false;$("whatsappLink").href="https://wa.me/?text="+encodeURIComponent("I made a greeting for you 💌 "+state.link);$("sharePanel").scrollIntoView({behavior:"smooth",block:"nearest"});toast("Your greeting link is ready!")}
+async function createLink(){
+ 
+ if(!$ ("message").value.trim())useTemplate();
+ const d={o:state.occasion,t:state.theme,f:$("fromName").value.trim(),n:$("toName").value.trim(),r:$("relationship").value,m:$("message").value};
+ const button=$("createLinkBtn");button.disabled=true;button.textContent="Creating your link…";
+ try{
+  const response=await fetch("/api/greetings",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(d)});
+  if(!response.ok)throw new Error("Could not save greeting");
+  const result=await response.json();state.link=location.origin+"/g/"+result.id;
+  $("sharePanel").hidden=false;$("whatsappLink").href="https://wa.me/?text="+encodeURIComponent("I made a greeting for you 💌 "+state.link);
+  $("sharePanel").scrollIntoView({behavior:"smooth",block:"nearest"});toast("Your short greeting link is ready!");
+ }catch(e){toast("Could not create link. Please try again in a moment.");}
+ finally{button.disabled=false;button.textContent="🔗 Create shareable link";}
+}
 async function copyLink(){try{await navigator.clipboard.writeText(state.link);toast("Link copied!")}catch(e){let a=document.createElement("textarea");a.value=state.link;document.body.appendChild(a);a.select();document.execCommand("copy");a.remove();toast("Link copied!")}}
-function loadShared(){let q=new URLSearchParams(location.search).get("g");if(!q)return;try{let d=JSON.parse(decodeURIComponent(escape(atob(q.replace(/-/g,"+").replace(/_/g,"/")))));if(!["christmas","newyear"].includes(d.o)||typeof d.m!=="string")return;state.occasion=d.o;state.theme=["holly","gold","berry","snow"].includes(d.t)?d.t:"holly";$("fromName").value=d.f||"";$("toName").value=d.n||"";$("message").value=d.m;document.querySelectorAll(".occasion").forEach(b=>b.classList.toggle("active",b.dataset.occasion===state.occasion));document.querySelectorAll(".swatch").forEach(b=>b.classList.toggle("selected",b.dataset.theme===state.theme));render();toast("A greeting was shared with you!")}catch(e){console.warn(e)}}
+async function loadShared(){
+ const pathMatch=location.pathname.match(/^\/g\/([A-Za-z0-9_-]+)\/?$/);
+ const id=pathMatch?pathMatch[1]:new URLSearchParams(location.search).get("g");if(!id)return;
+ try{
+  let d;
+  if(pathMatch){const response=await fetch("/api/greetings/"+encodeURIComponent(id));if(!response.ok)throw new Error("Greeting not found");d=await response.json();}
+  else {d=JSON.parse(decodeURIComponent(escape(atob(id.replace(/-/g,"+").replace(/_/g,"/")))));}
+  if(!["christmas","newyear"].includes(d.o)||typeof d.m!=="string")return;
+  state.occasion=d.o;state.theme=["holly","gold","berry","snow"].includes(d.t)?d.t:"holly";
+  $("fromName").value=d.f||"";$("toName").value=d.n||"";$("message").value=d.m;if(d.r&&$("relationship"))$("relationship").value=d.r;
+  document.querySelectorAll(".occasion").forEach(b=>b.classList.toggle("active",b.dataset.occasion===state.occasion));document.querySelectorAll(".swatch").forEach(b=>b.classList.toggle("selected",b.dataset.theme===state.theme));render();toast("A greeting was shared with you!");
+ }catch(e){toast("This greeting link may have expired or is unavailable.");console.warn(e)}
+}
 document.querySelectorAll(".occasion").forEach(b=>b.addEventListener("click",()=>setOccasion(b.dataset.occasion)));document.querySelectorAll(".swatch").forEach(b=>b.addEventListener("click",()=>{state.theme=b.dataset.theme;document.querySelectorAll(".swatch").forEach(x=>x.classList.toggle("selected",x===b));render()}));["fromName","toName","message","relationship"].forEach(id=>$(id).addEventListener("input",render));$("relationship").addEventListener("change",render);$("generateBtn").addEventListener("click",generateWish);$("templateBtn").addEventListener("click",useTemplate);$("createLinkBtn").addEventListener("click",createLink);$("copyLinkBtn").addEventListener("click",copyLink);$("emojiBtn").addEventListener("click",()=>{$("message").value+=($("message").value?" ":"")+"✨";render()});$("year").textContent=new Date().getFullYear();loadShared();render();
 
 // Fireworks run continuously in New Year mode. The animation uses CSS-pixel coordinates,

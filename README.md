@@ -1,30 +1,24 @@
 # SurpriseMe™
 
-A mobile-friendly Christmas and New Year greeting creator.
+## Short greeting links + social preview setup
 
-## Files
-- `index.html` — website structure
-- `styles.css` — design and responsive layout
-- `app.js` — editor, templates, preview and share links
-- `functions/api/generate.js` — optional Cloudflare Workers AI endpoint
-- `wrangler.toml` — Workers AI binding configuration
+This version stores each greeting in Cloudflare KV and shares a short link like `https://surpriseme-19i.pages.dev/g/abc123def0`. The `/g/...` page supplies Open Graph and Twitter metadata so WhatsApp and other social apps can show a rich preview, then opens the full greeting on the website.
 
-## Deploy the website to Cloudflare Pages
-1. Upload the contents of this folder to the root of your GitHub repository `Lightboi12/surpriseme`.
-2. In Cloudflare, open **Workers & Pages** → **Create** → **Pages** → **Connect to Git**.
-3. Select the `surpriseme` repository.
-4. Framework preset: **None**.
-5. Build command: leave blank.
-6. Build output directory: `/` (or `.` if Cloudflare requests a value).
-7. Deploy.
+### Required Cloudflare setup (one-time)
+1. In the Cloudflare dashboard, open **Workers & Pages** and select the `surpriseme-19i` Pages project.
+2. Open **Storage & databases → KV** (or **Workers & Pages → KV**) and create a KV namespace named `SURPRISEME_GREETINGS`.
+3. Open the Pages project **Settings → Functions → KV namespace bindings**.
+4. Add a binding with **Variable name** exactly `GREETINGS` and select the `SURPRISEME_GREETINGS` namespace.
+5. Save, then trigger a new deployment (push/commit the uploaded files).
+6. Add the same binding to the **Preview** environment too if you test preview deployments.
 
-The website and template generator work without an AI connection. The `/api/generate` endpoint is included for optional Cloudflare Workers AI. To enable it, make sure the Cloudflare Pages project has the Workers AI binding named `AI` configured in its settings. The included `wrangler.toml` documents the binding; Pages dashboard binding setup may also be required.
+Without the KV binding, greeting creation will show an error; it is required because short links need server-side storage.
 
-## Sharing
-Greeting contents are encoded into the share URL. No greeting database is used in this starter version. Anyone with the link can read its greeting, so don't put private information in it.
+### Deploy
+Upload the contents of this folder to the root of the GitHub repository, keeping the `functions` folder and its subfolders intact. Cloudflare Pages should deploy the Functions automatically.
 
-## Advertising
-The ad area is only a placeholder. Apply to an advertising network such as Google AdSense after publishing and meeting its requirements. Replace the placeholder with the official ad code only after approval. Ad approval and earnings are not guaranteed.
-
-## Important
-This is the first working starter version. Add a privacy policy, terms, contact page and appropriate cookie/consent handling before running advertising or collecting visitor data.
+### Notes
+- Greeting records expire after 365 days.
+- The `preview.png` image is used for rich link previews.
+- Social apps cache link previews. If an old preview remains, test with a newly generated greeting link.
+- Google AdSense code and the existing website features are retained.
