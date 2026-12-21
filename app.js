@@ -40,7 +40,7 @@ async function loadShared(){
   document.body.classList.add("received-greeting");
   const editor=document.querySelector(".editor-panel");if(editor)editor.hidden=true;
   const hero=document.querySelector(".hero");if(hero){const heading=hero.querySelector("h1");const copy=hero.querySelector(".hero-copy");if(heading)heading.textContent="Someone sent you a surprise!";if(copy)copy.textContent="A personal greeting, made just for you.";}
-  const previewHeading=document.querySelector(".preview-heading h2");if(previewHeading)previewHeading.textContent="Your surprise";
+  const cta=$("receivedCta");if(cta)cta.hidden=false;
   toast("A greeting was shared with you!");
  }catch(e){toast("This greeting link may have expired or is unavailable.");console.warn(e)}
 }

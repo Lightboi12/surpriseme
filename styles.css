@@ -9,3 +9,16 @@
 body.newyear .greeting-card.relationship-boyfriend,body.newyear .greeting-card.relationship-girlfriend,body.newyear .greeting-card.relationship-partner{background:radial-gradient(circle at top,#fff0f5,#d8b7e8 75%);color:#492b62}
 .promo-popup{position:fixed;z-index:20;right:18px;bottom:18px;width:min(340px,calc(100vw - 36px));padding:24px 20px 18px;border:1px solid rgba(255,255,255,.65);border-radius:20px;background:linear-gradient(145deg,#fffaf0,#f8e3e8);color:#392536;box-shadow:0 18px 55px rgba(20,20,40,.25);text-align:left;animation:promoIn .35s ease-out}
 .promo-popup[hidden]{display:none}.promo-label{font-size:10px;font-weight:800;letter-spacing:1.8px;color:#a51d35}.promo-popup h3{font:700 22px 'Playfair Display',serif;margin:10px 22px 8px 0}.promo-popup p{font-size:13px;line-height:1.5;margin:0 0 15px}.promo-popup small{display:block;margin-top:10px;font-size:10px;opacity:.65}.promo-close{position:absolute;right:12px;top:8px;border:0;background:transparent;font-size:27px;color:#573b4a;cursor:pointer}.promo-popup .button{width:100%}@keyframes promoIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+
+/* Clean recipient view: show only the greeting card and a create-your-own link. */
+body.received-greeting .occasion-switch,
+body.received-greeting .preview-heading,
+body.received-greeting .ad-slot,
+body.received-greeting .share-panel,
+body.received-greeting .preview-caption { display:none !important; }
+body.received-greeting .hero { margin-bottom:18px; }
+body.received-greeting .workspace { display:block; max-width:620px; margin:0 auto; }
+body.received-greeting .preview-column { width:100%; }
+body.received-greeting .card-stage { min-height:0; padding:25px 18px; }
+.received-cta { margin:18px auto 4px; padding:20px 14px; text-align:center; border:1px solid #ffdfb15c; border-radius:14px; background:#45142d88; color:#ffe8c8; font-size:13px; line-height:1.8; }
+.received-cta a { display:inline-block; color:#ffe28b; font-weight:800; text-decoration:underline; overflow-wrap:anywhere; }
